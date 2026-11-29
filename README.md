@@ -49,7 +49,7 @@ The easiest way to install Arctic Foxcast is to download the standalone Windows 
 Get-FileHash "$env:USERPROFILE\Downloads\ArcticFoxcast-v1.0.0.exe" -Algorithm SHA256
 ```
 
-The printed SHA-256 should match `0D074ADAC47D0378090E7B751003C5478456A6FBB3CB77A3E6A7142BCA703444` from the checksum file.
+The printed SHA-256 should match the hash shown in `ArcticFoxcast-v1.0.0.sha256.txt` from the same GitHub Release.
 
 Do not download the source ZIP and try to run `.py` files. The executable already contains everything needed to run.
 
