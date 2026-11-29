@@ -609,13 +609,42 @@ def set_temperature(payload, offset, temp_c):
     payload[offset + 1] = tenths & 0xff
 
 
+def nd104_weather_icon_index(condition_code, is_day=True):
+    if condition_code == 1000:
+        return 0 if is_day else 6
+    if condition_code == 1003:
+        return 2 if is_day else 7
+
+    if condition_code in {1006, 1009}:
+        return 1 if condition_code == 1009 else 3
+    if condition_code in {1030, 1135, 1147}:
+        return 8
+
+    if condition_code in {
+        1063, 1072, 1150, 1153, 1168, 1171, 1180, 1183, 1186,
+        1189, 1192, 1195, 1198, 1201, 1240, 1243, 1246,
+    }:
+        return 4
+    if condition_code in {
+        1066, 1069, 1114, 1117, 1204, 1207, 1210, 1213, 1216,
+        1219, 1222, 1225, 1249, 1252, 1255, 1258, 1279, 1282,
+    }:
+        return 5
+    if condition_code in {1087, 1273, 1276}:
+        return 9
+    if condition_code in WEATHERAPI_CODES:
+        return 0
+    raise RuntimeError(f"Unsupported WeatherAPI condition code: {condition_code}")
+
+
 def build_payload(weather):
     try:
-        weather_index = WEATHERAPI_CODES.index(weather["condition_code"])
-    except ValueError as error:
-        raise RuntimeError(
-            f"Unsupported WeatherAPI condition code: {weather['condition_code']}"
-        ) from error
+        weather_index = nd104_weather_icon_index(
+            weather["condition_code"],
+            weather.get("is_day", True) is not False,
+        )
+    except KeyError as error:
+        raise RuntimeError("Unsupported WeatherAPI weather payload") from error
 
     payload = bytearray(BASE_PAYLOAD)
     payload[0x0d] = weather_index
