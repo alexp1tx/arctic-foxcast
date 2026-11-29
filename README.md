@@ -227,7 +227,8 @@ The older console build `ND104WeatherManager-v2.exe` is retired. Arctic Foxcast 
 Requirements: Python 3.11 or later for Windows, `pip install pyinstaller pillow`. Pillow is used only when generating artwork. From the repository root in PowerShell:
 
 ```powershell
-$a="$HOME/nd104-update-weather/windows/assets"; $r="$HOME/nd104-update-weather"
+$r=(Get-Location).Path
+$a="$r/windows/assets"
 python -m PyInstaller --noconfirm --onefile --windowed --name ArcticFoxcast-v12 `
   --icon "$a/app.ico" --collect-data tzdata `
   --add-data "${a}/tundra-logo-header.png:assets" --add-data "${a}/header-banner.png:assets" `
