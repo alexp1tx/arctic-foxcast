@@ -196,7 +196,7 @@ class AppTests(unittest.TestCase):
         windows = [child for child in app.winfo_children() if isinstance(child, gui.tk.Toplevel)]
         self.assertEqual(len(windows), 1)
         text = self.find_text(windows[0]).get('1.0', 'end')
-        for clause in ('Commons Clause', 'Sell', 'signed written agreement', 'WITHOUT WARRANTY OF ANY KIND', 'BE LIABLE FOR ANY', 'Alexander Preskovsky'):
+        for clause in ('Commons Clause', 'Sell', 'You may not sell', 'signed written agreement', 'WITHOUT WARRANTY OF ANY KIND', 'BE LIABLE FOR ANY', 'Alexander Preskovsky'):
             self.assertIn(clause, text)
         app.set_theme('dark')
         app.license_link.invoke()
