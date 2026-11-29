@@ -37,6 +37,24 @@ Current version: **1.0.0** (`ArcticFoxcast-v1.0.0.exe`).
 
 ## Install and first run
 
+### Download the executable
+
+The easiest way to install Arctic Foxcast is to download the standalone Windows executable from the [GitHub Releases page](https://github.com/alexp1tx/arctic-foxcast/releases/latest):
+
+1. Open **ArcticFoxcast-v1.0.0.exe** under **Assets** and download it.
+2. Download `ArcticFoxcast-v1.0.0.sha256.txt` if you want to verify the file.
+3. On Windows, verify the download in PowerShell:
+
+```powershell
+Get-FileHash "$env:USERPROFILE\Downloads\ArcticFoxcast-v1.0.0.exe" -Algorithm SHA256
+```
+
+The printed SHA-256 should match `0D074ADAC47D0378090E7B751003C5478456A6FBB3CB77A3E6A7142BCA703444` from the checksum file.
+
+Do not download the source ZIP and try to run `.py` files. The executable already contains everything needed to run.
+
+### Set up and run
+
 1. Copy `ArcticFoxcast-v1.0.0.exe` to a **permanent folder**, for example `C:\ND104Weather`. Scheduled updates remember the exact path of the file, so do not run it from Downloads or a temporary folder.
 2. Connect the ND104 by USB.
 3. Double-click `ArcticFoxcast-v1.0.0.exe`.
