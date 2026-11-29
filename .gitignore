@@ -1,0 +1,7 @@
+/nd104-update-weather
+/build/
+/dist/
+/__pycache__/
+/windows/__pycache__/
+*.spec
+/archive/
