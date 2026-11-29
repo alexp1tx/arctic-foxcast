@@ -6,7 +6,7 @@ Arctic Foxcast is a Windows desktop app that sends the current **weather** and *
 
 > Arctic Foxcast is an independent project. It is not affiliated with, endorsed by, or supported by Chilkey or WeatherAPI.com.
 
-Current version: **12** (`ArcticFoxcast-v12.exe`).
+Current version: **1.0.0** (`ArcticFoxcast-v1.0.0.exe`).
 
 ## Contents
 
@@ -30,19 +30,19 @@ Current version: **12** (`ArcticFoxcast-v12.exe`).
 
 ## What you need
 
-- A Windows PC.
+- A Windows PC running **Windows 10 or Windows 11**. This application is Windows-only and is not supported on Linux or macOS.
 - A Chilkey ND104 keyboard connected **by USB cable**. Bluetooth and 2.4 GHz modes do not expose the screen to Windows.
 - A free WeatherAPI key, for weather updates only (see [Step 1](#step-1-get-a-weatherapi-key)). Time-only updates need no key.
 - Internet access for weather.
 
 ## Install and first run
 
-1. Copy `ArcticFoxcast-v12.exe` to a **permanent folder**, for example `C:\ND104Weather`. Scheduled updates remember the exact path of the file, so do not run it from Downloads or a temporary folder.
+1. Copy `ArcticFoxcast-v1.0.0.exe` to a **permanent folder**, for example `C:\ND104Weather`. Scheduled updates remember the exact path of the file, so do not run it from Downloads or a temporary folder.
 2. Connect the ND104 by USB.
-3. Double-click `ArcticFoxcast-v12.exe`.
+3. Double-click `ArcticFoxcast-v1.0.0.exe`.
 4. If Windows SmartScreen appears, select **More info**, then **Run anyway**, if you trust where the file came from. The app is not code-signed.
 
-Only one window runs at a time. Starting a second copy shows a message asking you to close the open one. Close older versions (Keydeck, Tempo, earlier Arctic Foxcast) before starting v12. Scheduled updates still work while the window is open.
+Only one window runs at a time. Starting a second copy shows a message asking you to close the open one. Close older versions (Keydeck, Tempo, earlier Arctic Foxcast) before starting v1.0.0. Scheduled updates still work while the window is open.
 
 The header shows a green dot and **ND104 connected** when the keyboard is found, and a red dot when it is not. The **Theme** menu in the header switches between Light and Dark.
 
@@ -224,12 +224,26 @@ The older console build `ND104WeatherManager-v2.exe` is retired. Arctic Foxcast 
 
 ## Building from source
 
-Requirements: Python 3.11 or later for Windows, `pip install pyinstaller pillow`. Pillow is used only when generating artwork. From the repository root in PowerShell:
+To improve or rewrite Arctic Foxcast, install these tools on Windows:
+
+- **Git** 2.40 or later, to clone the repository and track changes.
+- **Python** 3.11 or later for Windows. The current builds use Python 3.15.
+- **PowerShell**, included with Windows 10 and Windows 11.
+- Build packages: `pyinstaller`, `pillow`, and `tzdata`.
+
+Install the Python build packages from the repository directory:
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install pyinstaller pillow tzdata
+```
+
+Pillow is used only for artwork generation; the packaged app includes the prebuilt icons. From the repository root in PowerShell, run:
 
 ```powershell
 $r=(Get-Location).Path
 $a="$r/windows/assets"
-python -m PyInstaller --noconfirm --onefile --windowed --name ArcticFoxcast-v12 `
+python -m PyInstaller --noconfirm --onefile --windowed --name ArcticFoxcast-v1.0.0 `
   --icon "$a/app.ico" --collect-data tzdata `
   --add-data "${a}/tundra-logo-header.png:assets" --add-data "${a}/header-banner.png:assets" `
   --add-data "${a}/title-wordmark.png:assets" --add-data "${a}/app.ico:assets" `
@@ -242,7 +256,7 @@ The `LICENSE`, `THIRD_PARTY_NOTICES.txt`, and `README.md` entries are what the A
 
 ## Versions and archive
 
-Older builds and the files they came from are kept in the `archive` folder, with a `MANIFEST.txt` listing each file and its SHA-256 hash. The `archive` folder is a local backup and is not part of the source repository. The `dist` folder holds only the current build, `ArcticFoxcast-v12.exe`.
+Older builds and the files they came from are kept in the `archive` folder, with a `MANIFEST.txt` listing each file and its SHA-256 hash. The `archive` folder is a local backup and is not part of the source repository. The `dist` folder holds only the current build, `ArcticFoxcast-v1.0.0.exe`.
 
 ## License
 

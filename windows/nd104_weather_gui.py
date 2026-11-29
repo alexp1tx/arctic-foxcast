@@ -37,8 +37,8 @@ STATUS_COLORS = {"checking": "#9fb3c8", "connected": "#3ddc84", "disconnected": 
 CLOCK_FORMAT_NAMES = {"12": "12-hour", "24": "24-hour", "both": "12-hour and 24-hour"}
 HEADER_HEIGHT = 92
 LICENSE_NAME = "MIT License with the Commons Clause"
-APP_VERSION = "12"
-BUILD_DATE = "2026-11-27"
+APP_VERSION = "1.0.0"
+BUILD_DATE = "2026-11-29"
 PRIVACY_NOTES = (
     "No accounts, analytics, or tracking. Nothing is sent to the author of this app.",
     "Your WeatherAPI key and location stay on this PC. The key is encrypted for your Windows account.",
