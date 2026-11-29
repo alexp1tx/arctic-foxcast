@@ -260,7 +260,7 @@ Older builds and the files they came from are kept in the `archive` folder, with
 
 ## License
 
-Arctic Foxcast is released under the [MIT License with the Commons Clause](LICENSE) (copyright Alexander Preskovsky).
+Arctic Foxcast is released under the **MIT License with the Commons Clause License Condition** ([LICENSE](LICENSE), copyright Alexander Preskovsky). GitHub may identify the file as MIT because it contains the MIT text, but the Commons Clause condition above that text modifies the grant and prohibits selling the Software without written permission.
 
 - You may use, copy, modify, and share it, including source changes, with the license and notices kept.
 - You may **not sell** it, or offer a paid product or service whose value comes substantially from it, without the author's **written permission and approval**.
